@@ -26,8 +26,8 @@
 
 - [Repository Objectives](#repository-objectives)
 - [Orchestration & Platform Specifics](#orchestration)
+- [Platforms Setup](#platforms-setup-and-management)
 - [Containers Networking](#container-networking)
-- [Platforms Setup](#platforms-setup)
 - [Platforms Startup](#platforms-startup)
 - [Platforms for Projects with AI Support](#platforms-for-projects-with-ai-support)
 - [Use this Platform Repository for your own projects](#platforms-usage-for-projects)
@@ -128,7 +128,6 @@ By default, local development environments run a minimal stack and do not proces
 <br>
 
 ### Task Automation (GNU Make)
-
 ![GNU](https://shields.io/badge/gnu-%23A42E2B.svg?style=for-the-badge&logo=gnu&logoColor=white)
 
 It is highly recommended to use **GNU Make** on local to manage automated workflows from the root directory. On remote, you most probably choose bash script with or without a instance personalized Makefile.
@@ -221,13 +220,34 @@ $ podman machine start
 <br><br>
 
 
-## <a id="containers-networking"></a>Containers Networking - Access Modes
+## <a id="platforms-setup-and-management"></a>Platforms Setup & Management
 
-- If no application is on *e.g.* `./services/api-rest` directory *(or your custom binded directory name)* once container is up it wont provide a application and therefore NGINX will respond with an error. Copy an start-up example application or create a parking page.
+Platforms can be setup and managed from root environment variables. To do so, create the root `./.env` file from the [./.env.example](./.env.example) and follow its content's description to configure or adjust the required settings for each platform environment variables *(CPU, RAM, port, networking, container name, etc.)*.
 
-- Each container have a directory to set the required environment values in `./docker/.env` from `./docker/.env.example` if no GNU Make will be applied.
+Then, create the root `./Makefile` file from [./resources/automation/local/Makefile](./resources/automation/local/Makefile) if you are using **Linux / macOS / WSL2**, or [./resources/automation/local/Makefile.Windows](./resources/automation/local/Makefile.Windows) if your are using **Windows**.
+
+This is the easiest and most stress-free way to manage all platforms from a single location using short, memorable commands.
+
+Also, there is a [./resources/automation/local/Makefile.child](./resources/automation/local/Makefile.child) file in case you prefer to run commands directly from the local container service repository location.
+
+Each recipe in this root `Makefile` includes its own description. You can run `make help` in the terminal to view them all. This streamlines your workflow by using mnemonic recipe names to manage containers, saving you the effort of remembering and typing long bash commands:
+```bash
+$ make help
+```
+
+⚠️ **Important Setup Requirement:** Core platform components may require independent configuration prior to initialization. Ensure you review the specific setup guidance on each sub-directories platform's `README.md` before starting up the container orchestration layer.
+
+**Remember**: *the `./services/api-rest` and `./services/application` directories name are custimizable for binding the container and local machine.*
+
+### Platforms directories
+
+- Each container have a directory to set the required environment values in `./container/.env` from `./container/.env.example` if no GNU Make will be applied.
 
 - Also, each container may need to set the required configuration files by coping and updating them depending on your project requirements.
+<br><br>
+
+
+## <a id="containers-networking"></a>Containers Networking - Access Modes
 
 - Containers availability by building the container with `docker-composer.yml` in separated configuration layers
     - Stand-alone
@@ -244,27 +264,6 @@ $ podman machine start
     - `127.0.0.1:<port>` means local-only access on the host and requires a reverse proxy, e.g. NGINX.
     - Docker network attachment controls container-to-container communication.
     - Host-gateway controls container-to-host communication.
-<br><br>
-
-
-## <a id="platforms-setup"></a>Platforms Setup
-
-Create the root `./.env` file from the [./.env.example](./.env.example) and follow its description to configure the platforms required environment variables.
-
-Also create the root `./Makefile` file from [./resources/automation/local/unix.Makefile](./resources/automation/local/unix.Makefile) if you are using Linux/macOS/WSL2, or [./resources/automation/local/win.Makefile](./resources/automation/local/win.Makefile) if your are using Windows. This is the easiest and most stress-free way to manage all platforms from a single location using short, memorable commands.
-
-Also there is [./resources/automation/local/Makefile.child](./resources/automation/local/Makefile.child) to add into your service repository directory to run commands directly from that location.
-
-Each recipe in this root `Makefile` includes its own description. You can run `make help` in the terminal to view them all. This streamlines your workflow by using mnemonic recipe names to manage containers, saving you the effort of remembering and typing long bash commands:
-```bash
-$ make help
-```
-
-⚠️ **Important Setup Requirement:** Core platform components require independent configuration prior to initialization. Ensure you review the specific setup guidance in each sub-directory's `README.md` before starting up the container orchestration layer.
-
-**Remember**: *the `./api-rest` and `./application` directory name is custimizable for binding between the container and local machine.*
-
-Once variables are set, each container platform has its own environment variables that must be set, by each services recipe *(or manually if you're not using GNU Make)*:
 <br><br>
 
 
@@ -453,9 +452,6 @@ Repository directories structure overview
 ├── Makefile
 └── README.md
 ```
-<br>
-
-Setup the by platforms coping `.env.example` to `.env` and adjust settings (rest api port, database port, mail service port, container RAM usage, etc.)
 <br>
 
 ### Managing the services directories by Submodule vs Detached Repository
