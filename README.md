@@ -9,12 +9,12 @@
 [![MIT license](https://shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 <br><br>
 
-# NGINX + NODE JS 24 + PHP 8.5 & POSTGRESQL 18+
+# NGINX + NODE JS 26 + PHP 8.5 & POSTGRESQL 18+
 
 
 ## Included Platforms
 
-- APP: [NGINX + NODE JS 24](./platforms/nginx-nodejs-24/README.md)
+- APP: [NGINX + NODE JS 26](./platforms/nginx-nodejs-26/README.md)
 - API: [NGINX + PHP 8.5](./platforms/nginx-php-8.5/README.md)
 - Database: [POSTGRESQL 18+](./platforms/pgsql-18/README.md)
 - Mail Sandbox: [MAILHOG 1+](./platforms/mailhog-1/README.md)
@@ -369,7 +369,7 @@ Repository directories structure overview
 │   │   │   └── Dockerfile
 │   │   └── Makefile
 │   │
-│   ├── nginx-nodejs-24/
+│   ├── nginx-nodejs-26/
 │   │   ├── docker/
 │   │   │   ├── config
 │   │   │   ├── .env
