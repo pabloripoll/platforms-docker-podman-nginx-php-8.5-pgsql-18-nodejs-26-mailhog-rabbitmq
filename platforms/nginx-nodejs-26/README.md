@@ -215,10 +215,8 @@ $ make nginx-default-update           updates nginx default server block without
 
 Starting with **Node.js 25/26**, **Corepack** is no longer bundled with Node.js. Both the Alpine *(node:26-alpine)* and Debian *(node:26-bookworm-slim)* Dockerfiles have been updated to match:
 
-- **Corepack removed by default**: The old Node.js 24 step (corepack enable && corepack prepare pnpm@latest --activate) has been commented out and replaced with a global install (npm install -g pnpm@latest). Modern pnpm manages its own version from the packageManager field in package.json without Corepack.
-
-- **Optional Corepack preserved**: If a project requires Corepack (for example, to manage both Yarn and pnpm via shims), uncomment the Corepack block in the Dockerfile (npm install -g corepack@latest && corepack enable && corepack prepare pnpm@latest --activate) and rebuild.
-
+- **Corepack removed by default**: The old Node.js 24 step *(corepack enable && corepack prepare pnpm@latest --activate)* has been commented out and replaced with a global install *(npm install -g pnpm@latest)*. Modern pnpm manages its own version from the packageManager field in package.json without Corepack.
+- **Optional Corepack preserved**: If a project requires Corepack *(for example, to manage both Yarn and pnpm via shims)*, uncomment the Corepack block in the Dockerfile *(npm install -g corepack@latest && corepack enable && corepack prepare pnpm@latest --activate)* and rebuild.
 - **No build-time manifest copy or install**: To allow starting from an empty bind-mounted host directory, the Dockerfiles no longer include:
 
 ```dockerfile
@@ -230,17 +228,20 @@ RUN pnpm install --frozen-lockfile
 
 - **Starting from an empty directory**:
 	- Initialize a blank project with pnpm init, then install packages with pnpm add <pkg> (or pnpm add -D <pkg> for dev dependencies).
-	- Or scaffold a framework directly into /var/www with pnpm create <template> . (for example, pnpm create vite .).
+	- Or scaffold a framework directly into /var/www with pnpm create [template] . (for example, pnpm create vite .).
+
 - **Using an existing repository**:
 	- Install dependencies strictly from your lockfile with `pnpm install --frozen-lockfile`.
 	- If the lockfile is out of sync, update it with `pnpm install`.
+
 - **Day-to-day commands**:
 	- Run scripts with `pnpm dev`, `pnpm build`, or `pnpm start`.
 	- Target a workspace package in a monorepo with `pnpm --filter <app-name> <command>`.
 	- Run one-off CLI tools with `pnpm dlx <tool>`.
-- **Production builds**: If you want dependencies baked into an immutable image instead of installed via a bind mount, restore the `COPY` and `RUN pnpm install --frozen-lockfile` lines in your Dockerfile once `package.json` and `pnpm-lock.yaml` exist in the build context.
-<br><br>
 
+- **Production builds**: If you want dependencies baked into an immutable image instead of installed via a bind mount, restore the `COPY` and `RUN pnpm install --frozen-lockfile` lines in your Dockerfile once `package.json` and `pnpm-lock.yaml` exist in the build context.
+
+<br>
 
 ---
 
