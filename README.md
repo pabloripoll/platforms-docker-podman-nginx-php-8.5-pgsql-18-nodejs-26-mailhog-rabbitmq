@@ -410,8 +410,8 @@ Repository directories structure overview
 │   ├── automation/
 │   │   ├── local/
 │   │   │   ├── Makefile.child              # this goes inside ./services/[service-directory]
-│   │   │   ├── unix.Makefile               # this is the main makefile for unix like systems that goes in the root of this repository
-│   │   │   └── win.Makefile                # this is the main makefile windows systems that goes in the root of this repository
+│   │   │   ├── Makefile                    # this is the main makefile for unix like systems that goes in the root of this repository
+│   │   │   └── Makefile.Windows            # this is the main makefile windows systems that goes in the root of this repository
 │   │   └── remote/                         # this directory is intended for store remote instance makefile, bash scripts, etc.
 │   │       └── ...
 │   ├── databases/                          # database init or backup scheme
