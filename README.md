@@ -362,7 +362,7 @@ Repository directories structure overview
 .
 ├── platforms/                              # infrastructure platforms
 │   ├── agent-base/
-│   │   ├── docker/
+│   │   ├── container/
 │   │   │   ├── config
 │   │   │   ├── .env
 │   │   │   ├── docker-compose.yml
@@ -370,7 +370,7 @@ Repository directories structure overview
 │   │   └── Makefile
 │   │
 │   ├── nginx-nodejs-26/
-│   │   ├── docker/
+│   │   ├── container/
 │   │   │   ├── config
 │   │   │   ├── .env
 │   │   │   ├── docker-compose.yml
@@ -378,7 +378,7 @@ Repository directories structure overview
 │   │   └── Makefile
 │   │
 │   ├── nginx-php-8.5/
-│   │   ├── docker/
+│   │   ├── container/
 │   │   │   ├── config
 │   │   │   ├── .env
 │   │   │   ├── docker-compose.yml
@@ -386,21 +386,21 @@ Repository directories structure overview
 │   │   └── Makefile
 │   │
 │   ├── pgsql-18/
-│   │   ├── docker/
+│   │   ├── container/
 │   │   │   ├── .env
 │   │   │   ├── docker-compose.yml
 │   │   │   └── ...etc
 │   │   └── Makefile
 │   │
 │   ├── mailhog-1.0/
-│   │   ├── docker/
+│   │   ├── container/
 │   │   │   ├── .env
 │   │   │   ├── docker-compose.yml
 │   │   │   └── ...etc
 │   │   └── Makefile
 │   │
 │   └── rabbitmq-4.2/
-│       ├── docker/
+│       ├── container/
 │       │   ├── .env
 │       │   ├── docker-compose.yml
 │       │   └── ...etc
