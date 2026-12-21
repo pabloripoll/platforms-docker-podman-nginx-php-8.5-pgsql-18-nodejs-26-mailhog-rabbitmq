@@ -144,6 +144,8 @@ clear: ## removes container from Docker running containers
 
 destroy: ## delete container image from Docker cache
 	cd container && $(ENGINE_COMMAND) rmi -f $(ENGINE_IMGK)
+	$(SUDO) rm -rf $(ENGINE_DATA)
+	$(SUDO) rm -rf $(ENGINE_LOGS)
 
 dev: ## sets a development enviroment
 	echo ${C_YEL}"\"dev\" recipe has not usage in this project"${C_END};
